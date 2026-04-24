@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LASU Aggregate Calculator</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; background-color: #f4f4f9; display: flex; justify-content: center; }
+        .card { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); width: 100%; max-width: 400px; }
+        h2 { color: #2c3e50; text-align: center; margin-bottom: 20px; }
+        label { display: block; margin-top: 10px; font-weight: bold; font-size: 14px; }
+        input, select { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; }
+        .result-box { margin-top: 25px; padding: 15px; background: #e8f4fd; border-radius: 8px; text-align: center; }
+        .score { font-size: 28px; font-weight: bold; color: #007bff; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>LASU Aggregate</h2>
+    
+    <label>JAMB Score (0-400)</label>
+    <input type="number" id="jamb" placeholder="Enter JAMB score" oninput="calculate()">
+
+    <label>Select 5 O'Level Grades</label>
+    <div id="grades-container">
+        <select class="grade" onchange="calculate()">
+            <option value="0">Select Grade</option>
+            <option value="8">A1</option><option value="7">B2</option><option value="6">B3</option>
+            <option value="5">C4</option><option value="4">C5</option><option value="3">C6</option>
+        </select>
+        <select class="grade" onchange="calculate()"><option value="0">Select Grade</option><option value="8">A1</option><option value="7">B2</option><option value="6">B3</option><option value="5">C4</option><option value="4">C5</option><option value="3">C6</option></select>
+        <select class="grade" onchange="calculate()"><option value="0">Select Grade</option><option value="8">A1</option><option value="7">B2</option><option value="6">B3</option><option value="5">C4</option><option value="4">C5</option><option value="3">C6</option></select>
+        <select class="grade" onchange="calculate()"><option value="0">Select Grade</option><option value="8">A1</option><option value="7">B2</option><option value="6">B3</option><option value="5">C4</option><option value="4">C5</option><option value="3">C6</option></select>
+        <select class="grade" onchange="calculate()"><option value="0">Select Grade</option><option value="8">A1</option><option value="7">B2</option><option value="6">B3</option><option value="5">C4</option><option value="4">C5</option><option value="3">C6</option></select>
+    </div>
+
+    <div class="result-box">
+        <div>Your Aggregate Score:</div>
+        <div class="score" id="total">0.00</div>
+    </div>
+</div>
+
+<script>
+    function calculate() {
+        const jamb = parseFloat(document.getElementById('jamb').value) || 0;
+        const jambWeight = jamb * 0.15;
+        
+        let oLevelTotal = 0;
+        const grades = document.querySelectorAll('.grade');
+        grades.forEach(select => {
+            oLevelTotal += parseFloat(select.value);
+        });
+
+        const aggregate = jambWeight + oLevelTotal;
+        document.getElementById('total').innerText = aggregate.toFixed(2) + "%";
+    }
+</script>
+
+</body>
+</html>
